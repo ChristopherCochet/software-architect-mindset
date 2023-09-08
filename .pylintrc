@@ -1,0 +1,7 @@
+[MASTER]
+disable=missing-function-docstring, missing-class-docstring, missing-module-docstring
+ignored-modules=sqlite3
+extension-pkg-whitelist=pydantic
+extension-pkg-allow-list=math
+[FORMAT]
+good-names=i,j,x,y,id
