@@ -6,7 +6,7 @@ from model import Model
 
 
 class View(Protocol):
-    def init_ui(self, presenter: Presenter) -> None:
+    def init_ui(self) -> None:
         ...
 
     def get_entry_text(self) -> str:
@@ -27,25 +27,33 @@ class View(Protocol):
 
 
 class Presenter:
-    def __init__(self, model: Model, view: View) -> None:
+    def __init__(self, model: Model) -> None:
         self.model = model
-        self.view = view
+        self.view: View | None = None
 
     def handle_add_task(self, event=None) -> None:
+        if not self.view:
+            return
         task = self.view.get_entry_text()
         self.view.clear_entry()
         self.model.add_task(task)
         self.update_task_list()
 
     def handle_delete_task(self, event=None) -> None:
+        if not self.view:
+            return
         self.model.delete_task(self.view.selected_task)
         self.update_task_list()
 
     def update_task_list(self) -> None:
+        if not self.view:
+            return
         tasks = self.model.get_tasks()
         self.view.update_task_list(tasks)
 
     def run(self) -> None:
-        self.view.init_ui(self)
+        if not self.view:
+            return
+        self.view.init_ui()
         self.update_task_list()
         self.view.mainloop()

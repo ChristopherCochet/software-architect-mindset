@@ -14,12 +14,13 @@ class Presenter(Protocol):
 
 
 class TodoList(tk.Tk):
-    def __init__(self) -> None:
+    def __init__(self, presenter: Presenter) -> None:
         super().__init__()
         self.title(TITLE)
         self.geometry("500x300")
+        self.presenter = presenter
 
-    def init_ui(self, presenter: Presenter) -> None:
+    def init_ui(self) -> None:
         self.frame = tk.Frame(self, padx=10, pady=10)
         self.frame.pack(fill=tk.BOTH, expand=True)
 
@@ -34,7 +35,7 @@ class TodoList(tk.Tk):
 
         self.my_entry = tk.Entry(self.frame)
         self.my_entry.pack(fill=tk.X)
-        self.my_entry.bind("<Return>", presenter.handle_add_task)
+        self.my_entry.bind("<Return>", self.presenter.handle_add_task)
 
         self.del_task_button = tk.Button(
             self.frame,
@@ -44,7 +45,7 @@ class TodoList(tk.Tk):
             state=tk.DISABLED,
         )
         self.del_task_button.pack(side=tk.TOP, anchor=tk.NE)
-        self.del_task_button.bind("<Button-1>", presenter.handle_delete_task)
+        self.del_task_button.bind("<Button-1>", self.presenter.handle_delete_task)
 
     def get_entry_text(self) -> str:
         return self.my_entry.get()

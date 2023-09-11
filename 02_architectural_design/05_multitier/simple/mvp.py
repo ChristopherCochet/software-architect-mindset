@@ -12,7 +12,7 @@ class UserModel:
 
 # Abstraction for the View
 class View(Protocol):
-    def get_username(self) -> str:
+    def get_username(self) -> None:
         ...
 
     def show_username(self, username: str) -> None:
@@ -26,9 +26,15 @@ class UserPresenter:
         self.view: View | None = None
 
     def add_user(self, username: str) -> None:
+        if not self.view:
+            return
         self.model.add_user(username)
-        if self.view:
-            self.view.show_username(username)
+        self.view.show_username(username)
+
+    def run(self) -> None:
+        if not self.view:
+            return
+        self.view.get_username()
 
 
 # View
@@ -36,15 +42,12 @@ class UserView:
     def __init__(self, presenter: UserPresenter) -> None:
         self.presenter = presenter
 
-    def get_username(self) -> str:
-        return input("Enter username: ")
+    def get_username(self) -> None:
+        username = input("Enter username: ")
+        self.presenter.add_user(username)
 
     def show_username(self, username: str) -> None:
         print(f"Added username: {username}")
-
-    def run(self) -> None:
-        username = self.get_username()
-        self.presenter.add_user(username)
 
 
 def main() -> None:
@@ -52,7 +55,7 @@ def main() -> None:
     presenter = UserPresenter(model)
     view = UserView(presenter)
     presenter.view = view  # Now that view is initialized, link it back to the presenter
-    view.run()
+    presenter.run()
 
 
 if __name__ == "__main__":

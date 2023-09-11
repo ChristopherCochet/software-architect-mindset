@@ -5,8 +5,9 @@ from view import TodoList
 
 def main() -> None:
     model = Model()
-    view = TodoList()
-    presenter = Presenter(model, view)
+    presenter = Presenter(model)
+    view = TodoList(presenter)
+    presenter.view = view  # Now that view is initialized, link it back to the presenter
     presenter.run()
 
 
