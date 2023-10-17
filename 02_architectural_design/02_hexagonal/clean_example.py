@@ -49,9 +49,13 @@ class InMemoryUserRepository(UserRepository):
         return self.users.get(user_id)
 
 
-# Dependency Injection
+# Dependency Injection of the repository. Note: I use a global variable here.
+# Normally, you would connect to a database.
+REPOSITORY = InMemoryUserRepository()
+
+
 def get_repository():
-    return InMemoryUserRepository()
+    return REPOSITORY
 
 
 # Web Framework as an adapter (FastAPI)
@@ -63,7 +67,7 @@ class UserCreate(BaseModel):
     name: str
 
 
-@app.post("/user/")
+@app.post("/user")
 def create_user(user: UserCreate, repo: UserRepository = Depends(get_repository)):
     service = UserService(repo)
     created_user = service.create_user(user.id, user.name)

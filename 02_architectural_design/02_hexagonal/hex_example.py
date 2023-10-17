@@ -43,15 +43,20 @@ class InMemoryUserRepository(UserRepository):
 
     def add_user(self, user: User) -> User:
         self.users[user.id] = user
+        print(user)
         return user
 
     def get_user(self, user_id: str) -> User | None:
         return self.users.get(user_id)
 
 
-# Dependency for FastAPI
-def get_repository() -> UserRepository:
-    return InMemoryUserRepository()
+# Dependency Injection of the repository. Note: I use a global variable here.
+# Normally, you would connect to a database.
+REPOSITORY = InMemoryUserRepository()
+
+
+def get_repository():
+    return REPOSITORY
 
 
 # Adapter for FastAPI
@@ -63,10 +68,12 @@ class UserCreate(BaseModel):
     name: str
 
 
-@app.post("/user/")
+@app.post("/user")
 def create_user(user: UserCreate, repo: UserRepository = Depends(get_repository)):
+    print("Creating user")
     service = UserService(repo)
     created_user = service.create_user(user.id, user.name)
+    print(created_user)
     return created_user
 
 
