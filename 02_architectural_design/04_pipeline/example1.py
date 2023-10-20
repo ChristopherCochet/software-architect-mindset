@@ -11,7 +11,7 @@ def remove_punctuation(text: str) -> str:
     return text.translate(str.maketrans("", "", string.punctuation))
 
 
-# Step 3: Count the frequency of each word
+# Step 3: Count the number of words
 def count_words(text: str) -> str:
     return str(len(text.split()))
 
