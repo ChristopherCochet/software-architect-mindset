@@ -11,6 +11,8 @@ class Controller:
 
     def add_task(self, event=None) -> None:
         task = self.view.get_entry_text()
+        if not task:
+            return
         self.view.clear_entry()
         self.model.add_task(task)
         self.view.update_task_list()

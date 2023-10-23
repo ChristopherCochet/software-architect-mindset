@@ -35,6 +35,8 @@ class Presenter:
         if not self.view:
             return
         task = self.view.get_entry_text()
+        if not task:
+            return
         self.view.clear_entry()
         self.model.add_task(task)
         self.update_task_list()

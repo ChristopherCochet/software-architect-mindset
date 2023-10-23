@@ -58,7 +58,8 @@ class TodoList(tk.Tk):
         return self.task_list.get(self.task_list.curselection())
 
     def on_select_task(self, event=None) -> None:
-        self.del_task_button.config(state=tk.NORMAL)
+        if self.task_list.curselection():
+            self.del_task_button.config(state=tk.NORMAL)
 
     def on_focus_out(self, event=None) -> None:
         self.task_list.selection_clear(0, tk.END)
