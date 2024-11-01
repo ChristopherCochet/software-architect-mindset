@@ -12,11 +12,9 @@ class UserModel:
 
 # Abstraction for the View
 class View(Protocol):
-    def get_username(self) -> None:
-        ...
+    def get_username(self) -> None: ...
 
-    def show_username(self, username: str) -> None:
-        ...
+    def show_username(self, username: str) -> None: ...
 
 
 # Presenter
