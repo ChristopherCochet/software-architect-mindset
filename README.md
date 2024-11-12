@@ -1,6 +1,6 @@
 # The Software Architect Mindset
 
-![Authors](https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2149113237/settings_images/4adb13d-824c-454-a5c-72b2c6f06e1_Arjan_Codes_-_Final_Files.png)
+![Authors](https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2149113237/settings_images/4adb13d-824c-454-a5c-72b2c6f06e1_Arjan_Codes_-_FInal_Files.png)
 
 [![License](https://img.shields.io/badge/License-ArjanCodes-blue.svg)](LICENSE)
 
